@@ -13,7 +13,7 @@ CREATE TABLE IF NOT EXISTS roots (
  origin_class TEXT CHECK(origin_class IN ('arabic_inherited','arabic_derived','loanword_adapted','onomatopoeic','unknown')),
  confidence REAL CHECK(confidence IS NULL OR (confidence >= 0 AND confidence <= 1)),
  editorial_note TEXT, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
- CHECK((radical_count=2 AND root_type='biliteral') OR (radical_count=3 AND root_type='triliteral') OR (radical_count=4 AND root_type='quadriliteral') OR (radical_count=5 AND root_type='quinqueliteral') OR (radical_count=6 AND root_type='hexaliteral'))
+ CHECK(root_type='other' OR (radical_count=2 AND root_type='biliteral') OR (radical_count=3 AND root_type='triliteral') OR (radical_count=4 AND root_type='quadriliteral') OR (radical_count=5 AND root_type='quinqueliteral') OR (radical_count=6 AND root_type='hexaliteral'))
 );
 CREATE TABLE IF NOT EXISTS root_variants (
  id INTEGER PRIMARY KEY, root_id INTEGER NOT NULL REFERENCES roots(id) ON DELETE CASCADE, form TEXT NOT NULL, normalized_form TEXT NOT NULL,
