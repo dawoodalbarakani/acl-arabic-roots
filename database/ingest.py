@@ -51,6 +51,11 @@ def validate(rows, con):
             errors.append(f"{label}: unknown source_code {row['source_code']!r}")
         if row["evidence_type"].strip() not in ALLOWED_EVIDENCE:
             errors.append(f"{label}: invalid evidence_type")
+        if row.get("source_code2", "").strip():
+            if row["source_code2"].strip() not in source_codes:
+                errors.append(f"{label}: unknown source_code2 {row['source_code2']!r}")
+            if row.get("evidence_type2", "").strip() not in ALLOWED_EVIDENCE:
+                errors.append(f"{label}: invalid evidence_type2")
         if row.get("status", "").strip() == "attested":
             if row.get("verified", "").strip() not in ("1", "true", "yes"):
                 errors.append(f"{label}: attested requires verified=1")
@@ -70,10 +75,15 @@ def import_rows(rows, con, batch_name):
           (row["canonical"].strip(), row["normalized"].strip(), count, *radicals, row["root_type"].strip(), row.get("editorial_note", "").strip() or None))
         root_id = cur.lastrowid
         verified = 1 if row.get("verified", "").strip().lower() in ("1", "true", "yes") else 0
-        con.execute("""INSERT INTO root_sources(root_id,source_id,page_ref,entry_ref,evidence_type,quotation_note,verified)
-          SELECT ?,id,?,?,?,?,? FROM sources WHERE code=?""",
-          (root_id, row.get("page_ref", "").strip() or None, row.get("entry_ref", "").strip() or None,
-           row["evidence_type"].strip(), row.get("quotation_note", "").strip() or None, verified, row["source_code"].strip()))
+        source_specs = [(row["source_code"], row.get("page_ref", ""), row.get("entry_ref", ""), row["evidence_type"], row.get("verified", ""))]
+        if row.get("source_code2", "").strip():
+            source_specs.append((row["source_code2"], row.get("page_ref2", ""), row.get("entry_ref2", ""), row.get("evidence_type2", ""), row.get("verified2", "")))
+        for code, page, entry, evidence, verified_raw in source_specs:
+            verified_value = 1 if verified_raw.strip().lower() in ("1", "true", "yes") else 0
+            con.execute("""INSERT INTO root_sources(root_id,source_id,page_ref,entry_ref,evidence_type,quotation_note,verified)
+              SELECT ?,id,?,?,?,?,? FROM sources WHERE code=?""",
+              (root_id, page.strip() or None, entry.strip() or None, evidence.strip(),
+               row.get("quotation_note", "").strip() or None, verified_value, code.strip()))
         if requested_status == "attested":
             con.execute("UPDATE roots SET status='attested' WHERE id=?", (root_id,))
     con.execute("UPDATE ingestion_batches SET status='validated' WHERE batch_name=?", (batch_name,))
