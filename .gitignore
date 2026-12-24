@@ -224,3 +224,18 @@ __marimo__/
 
 # Web app
 web/__pycache__/
+
+# Node / pnpm monorepo
+node_modules/
+.pnpm-store/
+.next/
+.turbo/
+.next-cache/
+coverage/
+*.tsbuildinfo
+
+# Python API
+apps/api/.venv/
+apps/api/**/__pycache__/
+apps/api/.pytest_cache/
+apps/api/*.egg-info/

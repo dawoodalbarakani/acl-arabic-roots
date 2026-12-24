@@ -1,0 +1,2 @@
+# Schema migration baseline
+The existing SQLite database is a populated, established schema (`database/schema.sql`). Revision `0001_existing_schema` records that baseline without recreating or rewriting production lexicon records. Generate subsequent revisions against SQLAlchemy metadata and review them before applying. The API opens SQLite in read-only/query-only mode; migration commands are a separate maintenance operation.
