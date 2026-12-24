@@ -40,3 +40,5 @@
 - توثيق OpenITI يقرر ترخيص CC BY-NC-SA 4.0، ويطلب الاستشهاد بمعرّفات الملفات المحددة؛ كما ينبه إلى تفاوت جودة النصوص الرقمية.
   - https://openiti.org/documentation/
   - إصدار مرجعي: OpenITI 2025.1.9، DOI: https://doi.org/10.5281/zenodo.17767721
+- ابن منظور، **لسان العرب**، نسخة OpenITI ذات المعرّف `0711IbnManzurIfriqi.LisanCarab.Shamela0001687-ara1`، دار صادر، الطبعة الثالثة، 1414هـ/1994م؛ ملف النص لم يُفهرس بعد في قاعدة الجذور.
+  - https://rosettalibrary.com/works/lisan-al-arab
