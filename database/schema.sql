@@ -68,3 +68,15 @@ CREATE VIEW IF NOT EXISTS v_root_summary AS
  (SELECT COUNT(*) FROM root_sources s WHERE s.root_id=r.id AND s.verified=1) verified_source_count FROM roots r;
 CREATE TRIGGER IF NOT EXISTS trg_roots_updated_at AFTER UPDATE ON roots FOR EACH ROW WHEN NEW.updated_at=OLD.updated_at
  BEGIN UPDATE roots SET updated_at=CURRENT_TIMESTAMP WHERE id=OLD.id; END;
+
+-- An attested root must have at least one verified, locatable source record.
+CREATE TRIGGER IF NOT EXISTS trg_attested_root_requires_evidence
+BEFORE UPDATE OF status ON roots
+WHEN NEW.status='attested' AND NOT EXISTS (
+ SELECT 1 FROM root_sources rs
+ WHERE rs.root_id=NEW.id AND rs.verified=1
+ AND (NULLIF(TRIM(rs.page_ref),'') IS NOT NULL OR NULLIF(TRIM(rs.entry_ref),'') IS NOT NULL)
+)
+BEGIN
+ SELECT RAISE(ABORT, 'attested root requires verified source evidence with page_ref or entry_ref');
+END;
