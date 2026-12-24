@@ -65,7 +65,7 @@ python database/ingest.py path/to/roots.csv --commit --batch batch-name
 - مقاييس اللغة (نسخة OpenITI، Shamela0021710): 3,241 عنوان مادة ثلاثي جديداً، مع إحالات صفحات النص الرقمي.
 - الصحاح (نسخة OpenITI، Shamela0023235): 1,152 عنوان مادة ثلاثي جديداً، مع إحالات صفحات النص الرقمي.
 - لسان العرب (نسخة OpenITI، Shamela0001687): 6,545 عنواناً ثلاثياً في النص، تمثل 6,517 صيغة جذر فريدة و6,543 إحالة فريدة للمجلد/الصفحة؛ أضيف منها 1,538 جذراً جديداً، وربطت إحالات المصدر ببقية الجذور الموجودة دون تكرار.
-- عدد المصادر المسجلة: 10؛ إجمالي إحالات الجذور: 12,071؛ لا توجد جذور بلا إحالات مصدرية أو قيم normalized مكررة.
+- عدد المصادر المسجلة: 10؛ إجمالي إحالات الجذور: 17,661؛ لا توجد جذور بلا إحالات مصدرية أو قيم normalized مكررة.
 - اجتازت القاعدة `integrity_check` و`foreign_key_check`.
 
 هذه فهرسة آلية لعناوين مواد معجمية وليست حكماً نهائياً على الجذر الصرفي. لم تُنسخ نصوص المعاني. عناوين الرباعي والخماسي والصور المقلوبة والمعتلة تحتاج مسار تصنيف مستقل. كما أن وجود إحالة رقمية لا يغني عن مقابلة الطبعة المطبوعة والتحقق العلمي.
@@ -76,12 +76,16 @@ python database/ingest.py path/to/roots.csv --commit --batch batch-name
 - `extract_sihah.py`
 - `extract_lisan.py`
 - `link_lisan_sources.py` (يربط إحالات لسان العرب بكل الجذور الموجودة، ويمكن إعادة تشغيله بأمان)
+- `link_classical_sources.py` (يكمل إحالات الجمهرة والمقاييس والصحاح للجذور الموجودة)
+- `report_source_coverage.py` (يعيد توليد تقرير التقاطعات والتغطية)
 
 ملفات المرشحين:
 - `jamharat_triliteral_candidates.csv`
 - `maqayis_triliteral_candidates.csv`
 - `sihah_triliteral_candidates.csv`
 - `lisan_triliteral_candidates.csv`
+- `CROSS_SOURCE_AUDIT.md`
+- `source_coverage.csv` و`source_overlap.csv`
 
 ## الدفعة الثالثة من مواد الهمزة
 
